@@ -197,7 +197,7 @@
    * XLSX-ArrayBuffer -> {header, rows} wie SpCsv.parseDict:
    * erstes Sheet, erste Zeile = Kopf, Rest als Objekte.
    */
-  function parse(buf) {
+  function parseInner(buf) {
     var entries;
     try {
       entries = readZipEntries(buf);
@@ -239,6 +239,24 @@
         }
         return { header: header, rows: rows };
       });
+  }
+
+  /**
+   * Öffentliche Schnittstelle: übersetzt unerwartete Low-Level-Fehler
+   * (z. B. RangeError bei kaputten ZIP-Offsets) in eine verständliche
+   * deutsche Meldung. Bereits präzise eigene Meldungen bleiben erhalten.
+   */
+  function parse(buf) {
+    return Promise.resolve().then(function () {
+      return parseInner(buf);
+    }).catch(function (err) {
+      var msg = err && typeof err.message === 'string' ? err.message : '';
+      if (/^(Excel-Datei|Keine gültige Excel|Dieser Browser)/.test(msg)) {
+        throw err;                     // eigene, bereits verständliche Meldung
+      }
+      throw new Error('Excel-Datei konnte nicht gelesen werden – ' +
+        'beschädigt oder kein gültiges .xlsx-Format.');
+    });
   }
 
   var api = { parse: parse };
