@@ -1,0 +1,7 @@
+﻿PERSONENNUMMER;NAME;VORNAME;GEBURTSDATUM;GESCHLECHT;AHVN_NR;PEID;NATIONALITÄT;MUTTERSPRACHE;STRASSE;HAUSNUMMER;PLZ;ORT;LAND
+1000001;Frei;Luca;01.01.2009;M;;;CH;DE;Musterweg;1;4000;Musterstadt;CH
+1000002;Frei;Nino;02.02.2009;M;;;CH;DE;Musterweg;2;4000;Musterstadt;CH
+1000003;Steiner;Jan Luca;03.03.2010;M;;;CH;DE;Mustergasse;3;4000;Musterstadt;CH
+1000004;Müller;Léa;04.04.2010;F;;;CH;FR;Musterplatz;4;4000;Musterstadt;CH
+1000005;Mustermann;Max;05.05.2009;M;;;CH;DE;Musterallee;5;4000;Musterstadt;CH
+1000006;Mustermann;Max;06.06.2011;M;;;CH;DE;Musterallee;6;4000;Musterstadt;CH

@@ -1,0 +1,36 @@
+﻿team_id;team_name;event_id;event_type;event_name;event_date_start;event_date_end;user_participation;user_id;user_name;search_params
+000000;SG Muster;11111101;training;Training;05-01-2026;;STATUS_CONFIRMED;222201;Luca Frei;x
+000000;SG Muster;11111101;training;Training;05-01-2026;;STATUS_ABSENCE;222202;Nino Frei;x
+000000;SG Muster;11111101;training;Training;05-01-2026;;STATUS_CONFIRMED;222203;Jan Steiner;x
+000000;SG Muster;11111101;training;Training;05-01-2026;;STATUS_CONFIRMED;222204;Léa Sophie Müller;x
+000000;SG Muster;11111101;training;Training;05-01-2026;;STATUS_NOT_CHOOSED;222205;Max Mustermann;x
+000000;SG Muster;11111101;training;Training;05-01-2026;;STATUS_CONFIRMED;222206;Timo Fremd;x
+000000;SG Muster;11111101;training;Training;05-01-2026;;STATUS_CONFIRMED;222207;Reto Trainer;x
+000000;SG Muster;11111111;training;Training 2;05-01-2026;;STATUS_ABSENCE;222201;Luca Frei;x
+000000;SG Muster;11111111;training;Training 2;05-01-2026;;STATUS_CONFIRMED;222202;Nino Frei;x
+000000;SG Muster;11111102;training;Training;09-01-2026;;STATUS_CONFIRMED;222201;Luca Frei;x
+000000;SG Muster;11111102;training;Training;09-01-2026;;STATUS_CONFIRMED;222202;Nino Frei;x
+000000;SG Muster;11111102;training;Training;09-01-2026;;STATUS_REJECTED;222203;Jan Steiner;x
+000000;SG Muster;11111102;training;Training;09-01-2026;;STATUS_UNSURE;222204;Léa Sophie Müller;x
+000000;SG Muster;11111102;training;Training;09-01-2026;;STATUS_CONFIRMED;222205;Max Mustermann;x
+000000;SG Muster;11111102;training;Training;09-01-2026;;STATUS_CONFIRMED;222207;Reto Trainer;x
+000000;SG Muster;11111103;training;Training;12-01-2026;;STATUS_CONFIRMED;222201;Luca Frei;x
+000000;SG Muster;11111103;training;Training;12-01-2026;;STATUS_CONFIRMED;222205;Max Mustermann;x
+000000;SG Muster;11111103;training;Training;12-01-2026;;STATUS_CONFIRMED;222207;Reto Trainer;x
+000000;SG Muster;11111104;training;Training;14-01-2026;;STATUS_CONFIRMED;222202;Nino Frei;x
+000000;SG Muster;11111104;training;Training;14-01-2026;;STATUS_CONFIRMED;222204;Léa Sophie Müller;x
+000000;SG Muster;11111105;training;Training;16-01-2026;;STATUS_CONFIRMED;222201;Luca Frei;x
+000000;SG Muster;11111105;training;Training;16-01-2026;;STATUS_CONFIRMED;222203;Jan Steiner;x
+000000;SG Muster;11111105;training;Training;16-01-2026;;STATUS_CONFIRMED;222207;Reto Trainer;x
+000000;SG Muster;11111106;game;Meisterschaft;10-01-2026;;STATUS_CONFIRMED;222201;Luca Frei;x
+000000;SG Muster;11111106;game;Meisterschaft;10-01-2026;;STATUS_CONFIRMED;222202;Nino Frei;x
+000000;SG Muster;11111106;game;Meisterschaft;10-01-2026;;STATUS_ABSENCE;222205;Max Mustermann;x
+000000;SG Muster;11111106;game;Meisterschaft;10-01-2026;;STATUS_CONFIRMED;222207;Reto Trainer;x
+000000;SG Muster;11111107;tournament;Turnier Basel;24-01-2026;;STATUS_CONFIRMED;222204;Léa Sophie Müller;x
+000000;SG Muster;11111107;tournament;Turnier Basel;24-01-2026;;STATUS_CONFIRMED;222205;Max Mustermann;x
+000000;SG Muster;11111108;event;Infoabend;20-01-2026;;STATUS_CONFIRMED;222201;Luca Frei;x
+000000;SG Muster;11111108;event;Infoabend;20-01-2026;;STATUS_CONFIRMED;222205;Max Mustermann;x
+000000;SG Muster;11111109;meeting;Sitzung;21-01-2026;;STATUS_CONFIRMED;222207;Reto Trainer;x
+000000;SG Muster;11111110;event;Zusatztraining;10-04-2026;;STATUS_CONFIRMED;222201;Luca Frei;x
+000000;SG Muster;11111110;event;Zusatztraining;10-04-2026;;STATUS_CONFIRMED;222202;Nino Frei;x
+000000;SG Muster;11111110;event;Zusatztraining;10-04-2026;;STATUS_UNEXCUSED;222207;Reto Trainer;x

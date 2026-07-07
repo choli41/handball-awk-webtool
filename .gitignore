@@ -1,0 +1,18 @@
+# Niemals echte Personendaten committen!
+# CSV/XLSX sind pauschal gesperrt; erlaubt sind nur die erfundenen
+# Test-Fixtures und Beispiel-Dateien in der Doku.
+*.csv
+*.xlsx
+!docs/**/*.csv
+!tests/fixtures/*.csv
+!tests/fixtures/*.xlsx
+
+node_modules/
+dist/
+__pycache__/
+.DS_Store
+web/testdata/
+
+# Lokales
+.wrangler/
+.claude/settings.local.json
