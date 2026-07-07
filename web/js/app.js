@@ -278,7 +278,7 @@
   function normalizeNdsHeader(parsed) {
     var header = parsed.header.map(function (h) { return h.trim().toUpperCase(); });
     var rows = parsed.rows.map(function (row) {
-      var obj = {};
+      var obj = Object.create(null);
       parsed.header.forEach(function (h, i) { obj[header[i]] = row[h]; });
       return obj;
     });

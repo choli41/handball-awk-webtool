@@ -64,7 +64,7 @@
       var rec = records[r];
       // Leere Zeilen überspringen (wie DictReader bei komplett leerer Zeile)
       if (rec.length === 1 && rec[0] === '') { continue; }
-      var obj = {};
+      var obj = Object.create(null);   // Datei-Kopfzeilen nie auf Object.prototype
       for (var c = 0; c < header.length; c++) {
         obj[header[c]] = rec[c] !== undefined ? rec[c] : '';
       }

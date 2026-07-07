@@ -256,7 +256,12 @@ def build(records, roster, excluded_keys):
 def validate_awk(rows):
     problems = []
     for i, r in enumerate(rows, start=2):
-        _, funk, datum, typ, zeit, dauer, ort = r
+        pnr, funk, datum, typ, zeit, dauer, ort = r
+        # Schutz vor Formel-Injection aus manipulierten NDS-Dateien: eine echte
+        # Personennummer ist rein numerisch (aendert keine Ausgabebytes).
+        if not pnr.isdigit():
+            problems.append(f"Zeile {i}: PERSONENNUMMER '{pnr}' ist nicht numerisch"
+                            " - NDS-Datei pruefen (moeglicher Manipulationsversuch)")
         if funk not in ("Teilnehmer/in", "Leiter/in"):
             problems.append(f"Zeile {i}: FUNKTION '{funk}' ungueltig")
         if typ == "Training":

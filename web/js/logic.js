@@ -218,7 +218,8 @@
     records.forEach(function (r) {
       var key = spNameKey(r.name);
       if (key === null || !roster.has(key)) {
-        var assigned = manual[r.name];
+        var assigned = Object.prototype.hasOwnProperty.call(manual, r.name)
+          ? manual[r.name] : undefined;
         if (assigned === IGNORE_ASSIGNMENT) { return; }  // bewusst ignoriert
         if (assigned !== undefined && roster.has(assigned)) {
           key = assigned;                                // manuell zugeordnet
@@ -282,6 +283,12 @@
     rows.forEach(function (r, i) {
       var line = i + 2;
       var funk = r[1], datum = r[2], typ = r[3], zeit = r[4], dauer = r[5], ort = r[6];
+      // Schutz vor Formel-Injection aus manipulierten NDS-Dateien: eine echte
+      // Personennummer ist rein numerisch (ändert keine Ausgabebytes, nur Protokoll).
+      if (!/^\d+$/.test(r[0])) {
+        problems.push('Zeile ' + line + ": PERSONENNUMMER '" + r[0] +
+          "' ist nicht numerisch – NDS-Datei prüfen (möglicher Manipulationsversuch)");
+      }
       if (funk !== 'Teilnehmer/in' && funk !== 'Leiter/in') {
         problems.push('Zeile ' + line + ": FUNKTION '" + funk + "' ungültig");
       }

@@ -29,11 +29,13 @@
     var count = u16(view, eocd + 10);
     var cdOff = u32(view, eocd + 16);
 
-    var entries = {};
+    var entries = Object.create(null);
     var p = cdOff;
     var decoder = new TextDecoder('utf-8');
     for (var e = 0; e < count; e++) {
-      if (u32(view, p) !== 0x02014b50) { throw new Error('Excel-Datei beschädigt (ZIP-Verzeichnis).'); }
+      if (p + 46 > buf.byteLength || u32(view, p) !== 0x02014b50) {
+        throw new Error('Excel-Datei beschädigt (ZIP-Verzeichnis).');
+      }
       var method = u16(view, p + 10);
       var csize = u32(view, p + 20);
       var nameLen = u16(view, p + 28);
@@ -43,13 +45,16 @@
       var name = decoder.decode(bytes.subarray(p + 46, p + 46 + nameLen));
 
       // Datenbeginn steht im lokalen Header (eigene Name-/Extra-Längen!)
+      if (localOff + 30 > buf.byteLength) {
+        throw new Error('Excel-Datei beschädigt (ZIP-Offset ausserhalb der Datei).');
+      }
       var lNameLen = u16(view, localOff + 26);
       var lExtraLen = u16(view, localOff + 28);
-      entries[name] = {
-        method: method,
-        csize: csize,
-        start: localOff + 30 + lNameLen + lExtraLen,
-      };
+      var start = localOff + 30 + lNameLen + lExtraLen;
+      if (start + csize > buf.byteLength) {
+        throw new Error('Excel-Datei beschädigt (ZIP-Offset ausserhalb der Datei).');
+      }
+      entries[name] = { method: method, csize: csize, start: start };
       p += 46 + nameLen + extraLen + commentLen;
     }
     return entries;
@@ -68,11 +73,32 @@
       return Promise.reject(new Error('Dieser Browser kann keine Excel-Dateien entpacken – ' +
         'bitte einen aktuellen Browser verwenden oder die Datei als CSV speichern.'));
     }
+    // Dekompressionsgrösse begrenzen (Schutz vor Zip-Bomben: Deflate kann
+    // ~1000:1 erreichen; ohne Limit friert der Tab an OOM ein).
+    var MAX_XML_BYTES = 100 * 1024 * 1024;
     var stream = new Blob([data]).stream()
       .pipeThrough(new DecompressionStream('deflate-raw'));
-    return new Response(stream).arrayBuffer().then(function (out) {
-      return new TextDecoder('utf-8').decode(out);
-    });
+    var reader = stream.getReader();
+    var chunks = [];
+    var total = 0;
+    function pump() {
+      return reader.read().then(function (r) {
+        if (r.done) {
+          var all = new Uint8Array(total);
+          var off = 0;
+          chunks.forEach(function (c) { all.set(c, off); off += c.length; });
+          return new TextDecoder('utf-8').decode(all);
+        }
+        total += r.value.length;
+        if (total > MAX_XML_BYTES) {
+          reader.cancel();
+          throw new Error('Excel-Datei ist unplausibel gross – Verarbeitung abgebrochen.');
+        }
+        chunks.push(r.value);
+        return pump();
+      });
+    }
+    return pump();
   }
 
   // ---------------- XML (tolerant, für maschinell erzeugte Dateien) ----------------
@@ -135,6 +161,11 @@
         var inner = cm[2] || '';
         var ref = attr(tag, 'r');
         var col = ref !== null ? colIndex(ref) : next;
+        // Excel-Maximum ist Spalte XFD (16384) – alles darüber ist manipuliert
+        // und würde sonst ein Riesen-Array materialisieren (Tab-Freeze/OOM).
+        if (col < 0 || col > 16383) {
+          throw new Error('Excel-Datei beschädigt (ungültige Zellreferenz).');
+        }
         next = col + 1;
         var type = attr(tag, 't');
         var value = '';
@@ -200,7 +231,7 @@
           var rec = grid[r];
           var allEmpty = rec.every(function (v) { return v === ''; });
           if (allEmpty) { continue; }
-          var obj = {};
+          var obj = Object.create(null);
           for (var c = 0; c < header.length; c++) {
             obj[header[c]] = rec[c] !== undefined ? rec[c] : '';
           }

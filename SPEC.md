@@ -60,6 +60,8 @@ Eine Zeile je **anwesender** Person und Aktivität, chronologisch; pro Tag Leite
 
 ## 5. BASPO-Validierung (Pflicht vor Ausgabe)
 
+- `PERSONENNUMMER` rein numerisch (Schutz vor Formel-Injection aus
+  manipulierten NDS-Dateien; ändert keine Ausgabebytes, nur Protokoll).
 - `FUNKTION` ∈ {`Teilnehmer/in`, `Leiter/in`}.
 - `Training`: ZEIT, DAUER, ORT gesetzt.
 - `Wettkampf`: ZEIT und ORT leer.
