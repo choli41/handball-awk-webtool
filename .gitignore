@@ -16,3 +16,7 @@ web/testdata/
 # Lokales
 .wrangler/
 .claude/settings.local.json
+
+# Vereinslogo gehört dem Verein, nicht ins öffentliche Repo.
+# Fehlt die Datei, blendet app.js das Bild aus (kein Broken-Image).
+web/assets/logo-sgwl.png

@@ -43,8 +43,9 @@ Für den eigenen Verein anpassen:
 - Standardwerte (Trainingsort, -zeiten, -dauer) im CONFIG-Block von
   [`web/js/logic.js`](web/js/logic.js) – alle Werte sind auch zur Laufzeit im
   UI einstellbar.
-- Logo `web/assets/logo-sgwl.png` ersetzen (das SGWL-Logo gehört dem Verein,
-  siehe [LICENSE](LICENSE)).
+- Eigenes Logo unter `web/assets/logo-sgwl.png` ablegen. Das SGWL-Logo ist
+  bewusst **nicht** im Repo enthalten (gehört dem Verein); fehlt die Datei,
+  blendet die App das Bild aus und zeigt nur den Schriftzug.
 - Bei Änderungen an CSS/JS das `?v=` in `web/index.html` hochzählen
   (Cache-Busting).
 

@@ -24,8 +24,9 @@ SOFTWARE.
 
 Ausnahmen von der MIT-Lizenz:
 
-- `web/assets/logo-sgwl.png` – Logo der SG Wahlen Laufen; alle Rechte beim
-  Verein. Beim Betreiben einer eigenen Instanz durch das eigene Vereinslogo
-  ersetzen.
+- Das Logo der SG Wahlen Laufen ist NICHT in diesem Repository enthalten
+  (alle Rechte beim Verein). Für eine eigene Instanz ein eigenes Logo unter
+  `web/assets/logo-sgwl.png` ablegen; fehlt die Datei, blendet die App das
+  Bild aus.
 - `web/fonts/lato-*.woff2` – Schrift "Lato" von Łukasz Dziedzic, lizenziert
   unter der SIL Open Font License 1.1 (siehe `web/fonts/OFL.txt`).

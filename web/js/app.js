@@ -613,6 +613,19 @@
 
   generateBtn.addEventListener('click', runGenerate);
 
+  // Das Vereinslogo ist club-spezifisch und nicht Teil des öffentlichen Repos.
+  // Fehlt die Datei (z. B. in einem Fork oder bevor ein eigenes Logo hinterlegt
+  // wurde), das Bild ausblenden statt ein Broken-Image anzuzeigen.
+  var brandLogo = document.querySelector('.brand-logo');
+  if (brandLogo) {
+    var hideLogo = function () { brandLogo.remove(); };
+    if (brandLogo.complete && brandLogo.naturalWidth === 0) {
+      hideLogo();                    // schon fehlgeschlagen, bevor der Listener griff
+    } else {
+      brandLogo.addEventListener('error', hideLogo);
+    }
+  }
+
   initSettings();
   updateButton();
 })();
